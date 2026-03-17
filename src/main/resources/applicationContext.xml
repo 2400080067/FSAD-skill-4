@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║   SKILL-4 : Spring XML Configuration                    ║
+    ║   Demonstrates Constructor Injection & Setter Injection  ║
+    ╚══════════════════════════════════════════════════════════╝
+    -->
+
+    <!-- ══════════════════════════════════════════════════════
+         BEAN 1 : Constructor Injection
+         All four fields are injected via <constructor-arg> tags.
+         Spring calls: new Student(101, "Alice Johnson", "B.Tech CSE", 2)
+         ══════════════════════════════════════════════════════ -->
+    <bean id="studentConstructor" class="com.training.di.xml.Student">
+        <constructor-arg index="0" value="101" type="int"/>
+        <constructor-arg index="1" value="Alice Johnson"   type="java.lang.String"/>
+        <constructor-arg index="2" value="B.Tech CSE"      type="java.lang.String"/>
+        <constructor-arg index="3" value="2"               type="int"/>
+    </bean>
+
+    <!-- ══════════════════════════════════════════════════════
+         BEAN 2 : Setter Injection
+         studentId and name are injected via setters as well,
+         but course and year specifically demonstrate the
+         required setter injection for those two fields.
+         Spring calls: new Student()  then calls each setter.
+         ══════════════════════════════════════════════════════ -->
+    <bean id="studentSetter" class="com.training.di.xml.Student">
+        <property name="studentId" value="102"/>
+        <property name="name"      value="Bob Smith"/>
+        <!-- Task requirement: Setter injection for course and year -->
+        <property name="course"    value="M.Tech AI"/>
+        <property name="year"      value="1"/>
+    </bean>
+
+</beans>
